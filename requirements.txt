@@ -1,0 +1,14 @@
+tabpfn==2.2.1
+tabicl==2.2.1
+xgboost==3.5.0
+lightgbm==4.7.0
+catboost==1.2.10
+scikit-learn==1.6.1
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.2.3
+matplotlib==3.10.3
+torch==2.11.0
+requests
+pyyaml
+pytest

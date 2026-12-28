@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Stuck on XGBoost? How AI Agents Choose Models for Tables (a pilot study)"
+authors:
+  - family-names: Farooqui
+    given-names: Kaif Ahmed
+    affiliation: "Lancaster University Leipzig"
+    orcid: "https://orcid.org/0009-0004-1805-9147"
+date-released: 2026-12-28
+license: MIT
+repository-code: "https://github.com/kaiffarooqui970/stuck-on-xgboost"
+keywords:
+  - tabular data
+  - tabular foundation models
+  - AI agents
+  - TabPFN
+  - TabICL
+  - CatBoost
+  - XGBoost
