@@ -1,0 +1,13 @@
+{
+  "models": {
+    "qwen3.5:9b": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "gemma4:12b-it-qat": "38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3"
+  },
+  "turns": 5,
+  "num_ctx": 16384,
+  "num_predict": 3000,
+  "temperature": 0.7,
+  "think": false,
+  "time_limit": 300,
+  "ollama": "0.40.26"
+}
