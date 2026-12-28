@@ -1,0 +1,6 @@
+# Run records stay exactly as they were written, and do not count as source code
+results/** -text linguist-generated
+data/checksums.txt -text
+*.npy binary
+*.pdf binary
+*.png binary
