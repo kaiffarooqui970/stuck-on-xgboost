@@ -1,0 +1,23 @@
+.venv
+weights
+private/
+data/raw/
+data/tables/
+data/dropped.json
+logs/
+results/trial/
+results/my_*
+results/runs/
+results/reference/
+__pycache__/
+.pytest_cache/
+.DS_Store
+# LaTeX
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/main.pdf
