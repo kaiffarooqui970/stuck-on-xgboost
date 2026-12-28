@@ -12,7 +12,7 @@ This is a pilot study with 267 runs. It is not peer reviewed. **[Read the paper 
 
 ## What we found
 
-1. **With a plain prompt, nobody used the new models.** One of them was the best choice on 22 of 27 tables, but 0 of 134 runs ended with one.
+1. **With a plain prompt, no agent used the new models.** One of them was the best choice on 22 of 27 tables, but 0 of 134 runs ended with one.
 2. **One extra line helped only a little.** With it, 17 of 133 runs used a new model (13%, 95% interval 8 to 18%). Accuracy did not clearly improve.
 3. **Agents dropped the new tool faster.** They made up settings for CatBoost (40% of the runs that used it) about as often as for TabPFN (41%). After such an error, the next script kept CatBoost in 77 of 82 cases, but TabPFN in only 4 of 15. We did not plan this comparison, and 15 cases are few.
 4. **One plain TabICL call beat the agent** in 85% of the 242 valid runs.
@@ -29,7 +29,7 @@ This is a pilot study with 267 runs. It is not peer reviewed. **[Read the paper 
 
 ## A real example
 
-The agent knows the new model, makes up one setting, gets an error and gives up:
+The agent knows the new model, makes up one setting, gets an error and switches to XGBoost:
 
 ```python
 # Script 1
@@ -61,7 +61,7 @@ The questions and three predictions were [written down](PLAN.md) before the firs
 | Folder | Content |
 |---|---|
 | [`paper/`](paper) | the paper, its LaTeX source, and the scripts that make every number and figure in it |
-| [`results/transcripts/`](results/transcripts) | **all 267 runs to read:** every reply, script and error message, with a list on top |
+| [`results/transcripts/`](results/transcripts/README.md) | **all 267 runs to read:** every reply, script and error message. The link opens the list |
 | [`results/`](results) | the summary, the eight default models on every table (`reference.csv`) and the raw records |
 | [`src/`](src) | agent loop, sandbox, tracer, scoring and analysis |
 | [`prompts/`](prompts), [`data/`](data), [`tests/`](tests) | the two prompts, the list of tables, the tests |
@@ -80,7 +80,7 @@ This takes less than a minute and needs no graphics card:
 ```bash
 pip install numpy matplotlib
 tar -xf results/records.tar.xz -C results    # unpacks results/runs and results/reference
-python paper/make_numbers.py    # recalculates every result from the raw runs and stops if one differs
+python paper/make_numbers.py                 # recalculates every result, stops if one differs
 python paper/make_figures.py
 ```
 
@@ -102,12 +102,12 @@ chmod -R a+rX /opt/stuck-weights
 .venv/bin/python -m pytest -q                # also tests the sandbox
 
 ollama pull qwen3.5:9b && ollama pull gemma4:12b-it-qat
-export AGENT_GPU=0                           # graphics card for the agents' scripts; leave it out to use the processor
+export AGENT_GPU=0                           # graphics card for the agents' scripts
 .venv/bin/python src/run_local.py --rounds 3 --out results/my_runs
 .venv/bin/python src/analyse.py --runs results/my_runs --out results/my_summary.json
 ```
 
-A stopped study continues where it was. To calculate the default models again too, delete the unpacked `results/reference/` and start `src/reference.py` before the agents.
+Without a graphics card for the agents' scripts, leave out the `AGENT_GPU` line. A stopped study continues where it was. To calculate the default models again too, delete the unpacked `results/reference/` and start `src/reference.py` before the agents.
 
 ## Limits
 
