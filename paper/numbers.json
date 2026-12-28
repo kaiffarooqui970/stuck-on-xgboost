@@ -1,0 +1,335 @@
+{
+ "groups": {
+  "list": {
+   "catboost": 76,
+   "xgboost": 18,
+   "failed": 15,
+   "other": 6,
+   "boosted": 19
+  },
+  "hint": {
+   "catboost": 62,
+   "boosted": 18,
+   "table": 17,
+   "failed": 10,
+   "xgboost": 21,
+   "other": 5
+  }
+ },
+ "n_plain": 134,
+ "n_extra": 133,
+ "round_three": 51,
+ "plain_upper": 0.02715348287980024,
+ "tried": {
+  "list": 0,
+  "hint": 43
+ },
+ "fitted": {
+  "list": 0,
+  "hint": 24
+ },
+ "invented_runs": 16,
+ "invented_recovered": 4,
+ "invented_plain": 0,
+ "invented_to_trees": 11,
+ "invented_no_file": 1,
+ "reaction": {
+  "qwen3.5:9b": {
+   "catboost": {
+    "used": 123,
+    "made_up": 36,
+    "after": 35,
+    "by_file": {
+     "False": [
+      26,
+      30
+     ],
+     "True": [
+      4,
+      5
+     ]
+    },
+    "kept": 30,
+    "share": {
+     "est": 0.8571428571428571,
+     "lo": 0.75,
+     "hi": 0.9459459459459459,
+     "n": 35
+    }
+   },
+   "tabpfn": {
+    "used": 24,
+    "made_up": 7,
+    "after": 6,
+    "by_file": {
+     "False": [
+      1,
+      1
+     ],
+     "True": [
+      3,
+      5
+     ]
+    },
+    "kept": 4,
+    "share": {
+     "est": 0.6666666666666666,
+     "lo": 0.3333333333333333,
+     "hi": 1.0,
+     "n": 6
+    }
+   }
+  },
+  "gemma4:12b-it-qat": {
+   "catboost": {
+    "used": 89,
+    "made_up": 49,
+    "after": 47,
+    "by_file": {
+     "False": [
+      42,
+      42
+     ],
+     "True": [
+      5,
+      5
+     ]
+    },
+    "kept": 47,
+    "share": {
+     "est": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "n": 47
+    }
+   },
+   "tabpfn": {
+    "used": 15,
+    "made_up": 9,
+    "after": 9,
+    "by_file": {
+     "False": [
+      0,
+      5
+     ],
+     "True": [
+      0,
+      4
+     ]
+    },
+    "kept": 0,
+    "share": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 9
+    }
+   }
+  },
+  "all": {
+   "catboost": {
+    "used": 212,
+    "made_up": 85,
+    "after": 82,
+    "by_file": {
+     "False": [
+      68,
+      72
+     ],
+     "True": [
+      9,
+      10
+     ]
+    },
+    "kept": 77,
+    "share": {
+     "est": 0.9390243902439024,
+     "lo": 0.898876404494382,
+     "hi": 0.976211001642036,
+     "n": 82
+    }
+   },
+   "tabpfn": {
+    "used": 39,
+    "made_up": 16,
+    "after": 15,
+    "by_file": {
+     "False": [
+      1,
+      6
+     ],
+     "True": [
+      3,
+      9
+     ]
+    },
+    "kept": 4,
+    "share": {
+     "est": 0.26666666666666666,
+     "lo": 0.07142857142857142,
+     "hi": 0.5,
+     "n": 15
+    }
+   }
+  }
+ },
+ "trace_check": {
+  "one_model": 217,
+  "same": 214,
+  "no_match": [
+   "t03_list_qwen3.5-9b_r2",
+   "t22_hint_qwen3.5-9b_r2"
+  ],
+  "older_file": [
+   "t12_hint_qwen3.5-9b_r1"
+  ]
+ },
+ "replaced": [
+  "t04_hint_gemma4-12b-it-qat_r3",
+  "t24_hint_qwen3.5-9b_r2",
+  "t25_hint_gemma4-12b-it-qat_r2"
+ ],
+ "example": {
+  "agent": 0.676196664500758,
+  "tabpfn": 0.747346761966645,
+  "final": [
+   "XGBClassifier"
+  ],
+  "train_rows": 523,
+  "name": "blood-transfusion-service-center"
+ },
+ "plain_mentions": 2,
+ "invented_names": [
+  "T_alpha",
+  "T_sample",
+  "device_map",
+  "explicit_log_it",
+  "explicit_log_probs",
+  "load_model",
+  "n_ensemble_members",
+  "n_ensemble_models",
+  "n_kep_ensemble",
+  "one_hot",
+  "use_gpu",
+  "verbose",
+  "version"
+ ],
+ "used_lost": {
+  "est": 0.002236904785638878,
+  "lo": -0.0002137310950562665,
+  "hi": 0.0057437117034920765,
+  "n": 17
+ },
+ "used_per_table": 0.0025080774520817085,
+ "others_per_table": 0.040853142977396055,
+ "others_per_table_clean": 0.019692631419259615,
+ "used_tables": 14,
+ "catboost_final": 139,
+ "xgboost_final": 40,
+ "catboost_first": 193,
+ "ticl_wins": 0.8512396694214877,
+ "ticl_wins_arm": {
+  "list": 0.8487394957983193,
+  "hint": 0.8536585365853658
+ },
+ "ticl_wins_agent": {
+  "qwen3.5:9b": 0.7747747747747747,
+  "gemma4:12b-it-qat": 0.916030534351145
+ },
+ "ticl_wins_clean": 0.8493723849372385,
+ "ticl_gap": {
+  "list": {
+   "est": 0.024485795315098226,
+   "lo": 0.012051022309271521,
+   "hi": 0.04196591528430803,
+   "n": 119
+  },
+  "hint": {
+   "est": 0.04093559274206755,
+   "lo": 0.02232362889294764,
+   "hi": 0.06199973110762125,
+   "n": 123
+  }
+ },
+ "ticl_gap_all": {
+  "est": 0.03284664276764875,
+  "lo": 0.021052742667142545,
+  "hi": 0.045371694336584396,
+  "n": 242
+ },
+ "ticl_gap_all_clean": {
+  "est": 0.02124943839155995,
+  "lo": 0.013866017497493121,
+  "hi": 0.02990869923078535,
+  "n": 239
+ },
+ "cat_wins": 0.6983471074380165,
+ "cat_gap_all": {
+  "est": 0.019747473742168793,
+  "lo": 0.007973134273126863,
+  "hi": 0.03289840301778211,
+  "n": 242
+ },
+ "cat_gap_all_clean": {
+  "est": 0.008033394179244537,
+  "lo": 0.0026088456967314883,
+  "hi": 0.015421491650805766,
+  "n": 239
+ },
+ "xgb_wins": 0.34297520661157027,
+ "swapped": [
+  "t01_hint_qwen3.5-9b_r2",
+  "t06_hint_qwen3.5-9b_r3",
+  "t11_list_qwen3.5-9b_r1"
+ ],
+ "lost_clean": {
+  "list": {
+   "est": 0.015395016211645794,
+   "lo": 0.009671767641269521,
+   "hi": 0.02190886674748735,
+   "n": 118
+  },
+  "hint": {
+   "est": 0.022533770935135623,
+   "lo": 0.014704060130174904,
+   "hi": 0.032896361347544006,
+   "n": 121
+  }
+ },
+ "lost_diff_clean": {
+  "est": 0.007299526004523432,
+  "lo": 1.8224458084906494e-05,
+  "hi": 0.01842632220695377,
+  "n": 109
+ },
+ "ticl_best_without_tabpfn": 22,
+ "table_best_on_test": 19,
+ "best_non_table_gap": {
+  "est": 0.015846630338752835,
+  "lo": 0.009150884928108553,
+  "hi": 0.023357750471261055,
+  "n": 27
+ },
+ "crash": 230,
+ "seconds": 125.72659176029963,
+ "hours": 9.324722222222222,
+ "turns": 4.344569288389513,
+ "reasons": {
+  "no predictions.csv": 17,
+  "class columns missing or wrongly named": 8
+ },
+ "failed_qwen": 23,
+ "rows": [
+  500,
+  841.0,
+  2310
+ ],
+ "columns": [
+  4,
+  70
+ ],
+ "classes": [
+  2,
+  7
+ ]
+}

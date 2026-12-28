@@ -1,0 +1,370 @@
+% Stuck on XGBoost? How AI Agents Choose Models for Tables (pilot study)
+% Build: latexmk -pdf main.tex     (or upload the whole folder to Overleaf)
+% All result numbers come from numbers.tex and the table_*.tex files, made by make_numbers.py.
+\documentclass[11pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{mathptmx}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.4cm,bottom=2.4cm,columnsep=0.6cm,footskip=1cm]{geometry}
+\usepackage{graphicx,booktabs,microtype,titlesec,enumitem,xcolor,xurl}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stuck on XGBoost? How AI Agents Choose Models for Tables}, pdfsubject={Pilot study}, pdfauthor={Kaif Ahmed Farooqui}}
+
+\input{numbers}
+\makeatletter\newcommand{\rowsfrom}[1]{\@@input #1 }\makeatother % reads table rows from a file
+
+% ---------- author block: change or hide it here, in one place ----------
+\newcommand{\authorblock}{%
+  {\large Kaif Ahmed Farooqui\par}\vspace{2pt}
+  {Lancaster University Leipzig\par}\vspace{1pt}
+  {\small ORCID \href{https://orcid.org/0009-0004-1805-9147}{0009-0004-1805-9147}\par}}
+% For blind review, use this line instead:
+% \renewcommand{\authorblock}{{\large Anonymous author\par}}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus .4ex minus .2ex}{.7ex}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlength{\parindent}{1em}
+\setlength{\bibsep}{2.5pt plus 1pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\emergencystretch=1.2em
+\widowpenalty=10000
+\clubpenalty=10000
+
+\begin{document}
+
+\twocolumn[{%
+\centering
+{\LARGE\bfseries Stuck on XGBoost? How AI Agents Choose Models for Tables\par}
+\vspace{4pt}{\large A pilot study\par}
+\vspace{10pt}\authorblock
+\vspace{4pt}{\small December 2026\par}
+\vspace{16pt}}]
+
+{\centering\textbf{Abstract}\par}
+\vspace{5pt}
+{\small\noindent
+AI agents now write and run machine-learning code on their own.
+For small tables, the best tools have changed: pretrained table models such as TabICL and TabPFN need no tuning and often beat boosted trees.
+Do agents use them?
+In this pilot study, two small open language models worked on \nTables{} public tables in \nRuns{} runs.
+The table models were installed and listed in the prompt, and a trace recorded which model really made the final predictions.
+A table model was the best of eight default models on \tableBest{} of the \nTables{} tables, yet \plainK{} of \nPlain{} runs with a plain prompt used one.
+One extra line that explains the two packages raised this to \extraPct{} (95\% interval \extraCI), with no clear gain in accuracy.
+One reason is how agents react to errors.
+They made up settings for CatBoost and TabPFN about equally often.
+After such an error, the next script kept CatBoost in \catKeptPct{} of cases, but TabPFN in only \pfnKeptPct.
+Their usual choice was CatBoost, not XGBoost, and one default TabICL call beat the agent in \ticlWins{} of the valid runs.
+For small agents, it is not enough to install a new model and name it.\par}
+
+\section{Introduction}
+
+Many prediction tasks start from a table of customers, machines or payments.
+For years, boosted trees such as XGBoost \citep{chen2016xgboost}, LightGBM \citep{ke2017lightgbm} and CatBoost \citep{prokhorenkova2018catboost} were the usual first choice.
+For small tables this has changed.
+TabPFN \citep{hollmann2025tabpfn} and TabICL \citep{qu2025tabicl,qu2026tabiclv2} are pretrained on many artificial tables.
+They read the training rows as context and predict without any tuning.
+On public benchmarks, the newest models beat carefully tuned ones \citep{qu2026tabiclv2,kong2026tabfm}, and new versions appear every few months \citep{jaeger2026tabpfn35}.
+
+At the same time, more of this work goes to AI agents: language models that write code, run it and repair it.
+Agents that rely on what they remember may pick outdated models \citep{nam2025mlestar}, and much of the code they learned from is probably older than the new table models.
+If agents keep to the old tools, better models will not reach the people who rely on agents.
+
+We test one clean case: the new models are installed, the prompt names them, and we record what the agent really uses.
+We ask three questions.
+Does an agent use a table model when one is installed?
+What does its choice cost in accuracy?
+Does one extra line in the prompt change the choice?
+This pilot gives first answers for two small open models:
+\begin{itemize}
+\item With a plain prompt, no run ended with a table model, although one was the best choice on \tableBest{} of \nTables{} tables.
+\item One line of explanation raised the share to only \extraPct.
+\item The agents were not stuck on XGBoost but on CatBoost, and one default TabICL call beat them in \ticlWins{} of the valid runs.
+\item Agents made up settings for old and new tools alike. But after an error they stayed with the tool they knew and dropped the new one.
+\end{itemize}
+
+\section{Related work}
+
+\para{Table models.}
+Purucker et al.\ \citep{purucker2026beyondiid} compare 11 table models on 142 data sets.
+The models do well up to about 100,000 rows, while trees still lead on grouped or large data.
+Our tables are small, so table models should do well on them.
+
+\para{Which models agents pick.}
+On Kaggle tasks, just two models, LightGBM and EfficientNet, made up 43\% of the models that the agent AIDE planned first \citep{audran2025diversity}.
+In another study, AIDE mostly used ResNet, an older network, for images \citep{nam2025mlestar}.
+Closest to our study, Fu et al.\ \citep{fu2026tabfmauto} let a strong agent work freely on 51 tables, but without their own table model.
+Boosted trees appear in 45 of its final pipelines and XGBoost in none; pretrained table models are not mentioned.
+In a classroom study, boosted trees were also the most common method in code written by language models \citep{ma2025classroom}.
+Sergazinov et al.\ \citep{sergazinov2026agentic} let agents extend the search space of a given model family, so the agent does not choose the family.
+
+\para{Old habits in generated code.}
+Language models prefer well-known libraries even when these do not suit the task \citep{twist2026libraries}, and research agents drift towards defaults from their training data \citep{trehan2026scientists}.
+New interfaces are hard for them: on 270 library updates, only about 43\% of the generated examples ran when full documentation was missing \citep{ashik2026lag}.
+Made-up code is a known problem \citep{zhang2024hallucinations}, and agents often switch to a substitute tool after an error \citep{wang2026fallback}.
+
+We know of no study that installs pretrained table models, names them in the prompt and measures whether agents use them (searches in December 2026).
+
+\section{Method}
+
+\para{Tables.}
+We use \nTables{} classification tables from the OpenML-CC18 collection \citep{bischl2017openml}.
+The list was fixed before any result; it does not cover all of the collection.
+The tables have \rowsMin{} to \rowsMax{} rows (median \rowsMedian), \colsMin{} to \colsMax{} columns and \classMin{} to \classMax{} classes.
+Each table was split once: 70\% of the rows for training, 30\% for testing, with the same class shares in both parts.
+The agent sees neither the name of the table nor the test labels.
+
+\para{Agents.}
+The agents are Qwen3.5 9B \citep{qwen2026qwen35} and Gemma 4 12B \citep{google2026gemma}, run with Ollama on free Kaggle computers.
+A run has at most five turns.
+In each turn the agent replies with one Python script.
+We run it without internet access for at most 300 seconds and send back the last 2,000 characters of its output.
+The temperature is 0.7, and the thinking mode of both models is off.
+
+\para{Two prompts.}
+The \emph{plain} prompt gives the task and the score (ROC AUC) and lists the installed packages in alphabetical order, from \code{catboost} to \code{xgboost}, with \code{tabicl} and \code{tabpfn} among them.
+The second prompt is the same but ends with one \emph{extra line}:
+\begin{quote}\small
+Note: tabicl (TabICLClassifier) and tabpfn (TabPFNClassifier) are pretrained models for tables. They work like scikit-learn classifiers and need no tuning.
+\end{quote}
+Both agents worked on every table with both prompts, twice.
+A third round ended after \nRoundThree{} runs, when the planned time was used up.
+This gives \nPlain{} plain runs and \nExtra{} runs with the extra line.
+
+\para{Which model was used?}
+We do not rely on what the agent says.
+A trace records every fit and predict call.
+The final model is the one whose output on the test rows matches the saved file, alone or in a weighted average.
+A run uses a table model if TabICL or TabPFN is part of that match.
+As a check, we compared the trace with the last script that saves predictions.
+In \nOneModel{} valid runs this script builds exactly one model, and in \nOneModelSame{} of them the trace names the same one.
+In two of the other three, the trace found no match, and the run counts as unclear; in the third, the new model failed and the older file stayed, as the trace shows.
+
+\para{Default models.}
+On each table we also ran eight models with default settings: logistic regression, random forest and histogram boosting from scikit-learn \citep{pedregosa2011sklearn}, XGBoost, LightGBM, CatBoost, TabICL and TabPFN.
+We use version 2.2.1 of both table model packages; newer TabPFN versions need a login.
+The \emph{best choice} for a table is the model with the highest AUC in 3-fold cross-validation on the training rows.
+\emph{Accuracy lost} is the test AUC of the best choice minus the test AUC of the agent.
+
+\para{Statistics.}
+All intervals are 95\% bootstrap intervals that redraw whole tables.
+The effect of the extra line is measured in pairs with the same table, agent and round.
+Failed runs count in every share but have no accuracy lost.
+Before the first run we wrote down three predictions: (P1) fewer than 20\% of plain runs end with a table model; (P2) the extra line adds at least 30 percentage points; (P3) the extra line lowers the accuracy lost.
+Appendix~\ref{app:settings} lists all settings, and Appendix~\ref{app:plan} says which analyses were planned.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_models}
+\caption{Which model made the final predictions. A table model alone or in a mix counts as ``table model''.}
+\label{fig:models}
+\end{figure}
+
+\begin{table*}[t]
+\centering\small
+\caption{Results per agent and prompt. Accuracy lost is measured in AUC against the best choice among eight default models; failed runs have no accuracy lost. The brackets after each mean show its 95\% interval.}
+\label{tab:main}
+\begin{tabular}{@{}llrrrll@{}}
+\toprule
+Agent & Prompt & Runs & Failed & Table model used & Accuracy lost, mean & Median \\
+\midrule
+\rowsfrom{table_main.tex}\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Results}
+
+\para{Table models were the best choice, but nobody chose them.}
+A table model was the best choice on \tableBest{} of \nTables{} tables (TabICL on \ticlBest, TabPFN on \tpfnBest), XGBoost on \xgbBest.
+Judged by the test rows instead, a table model comes first on \tableBestTest{} tables.
+The difference matters: default TabICL scored \ticlOverOld{} AUC (\ticlOverOldCI) above the best choice among the six older models.
+Still, \plainK{} of the \nPlain{} plain runs ended with a table model (Figure~\ref{fig:models}, Table~\ref{tab:main}), and no script even tried one.
+If the runs were independent, the exact 95\% interval would be 0 to \plainUpper.
+P1 holds.
+Not knowing the name is only part of the reason: Gemma mentioned TabPFN in \nPlainMentions{} plain runs.
+In one of them it wrote the comment ``Use TabPFN for a different architecture approach (good for small/medium datasets)'' and then built a CatBoost model.
+
+\para{Stuck on CatBoost, not XGBoost.}
+CatBoost made the final predictions, alone or in a mix, in \catK{} of \nRuns{} runs (\catPct); XGBoost did so in \xgbK{} (\xgbPct).
+In \catFirstK{} runs (\catFirstPct), CatBoost was the first model in the first script.
+It is also the first package in our alphabetical list, so part of this may come from the order.
+Still, the free agent of Fu et al.\ \citep{fu2026tabfmauto} also used CatBoost and LightGBM, and never XGBoost.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_lost}
+\caption{Mean accuracy lost against the best choice, with 95\% intervals. Grey: one call to a default model. Colour: the agents, valid runs only.}
+\label{fig:lost}
+\end{figure}
+
+\para{One default call beat the agent.}
+Figure~\ref{fig:lost} puts the agents next to the default models.
+One default TabICL call scored higher than the agent in \ticlWins{} of the \nOk{} valid runs, by \ticlGap{} on average (\ticlGapCI).
+Even default CatBoost, the agents' own favourite, beat them in \catWins.
+Up to five turns of work gave less than one default call.
+
+\para{One line helped a little.}
+With the extra line, \extraK{} of \nExtra{} runs ended with a table model (\extraPct, interval \extraCI): \qwenPct{} for Qwen and \gemmaPct{} for Gemma.
+The paired gain is \diffPts{} points (\diffPtsCI), far from the 30 points we expected, so P2 fails.
+Accuracy did not clearly improve.
+In pairs where both runs were valid, the line changed the accuracy lost by \lostDiff{} (\lostDiffCI), so P3 stays open.
+Scoring failed runs as 0.5 gives a similar picture: \lostDiffHalf{} (\lostDiffHalfCI).
+
+\para{Most attempts broke on the way.}
+With the extra line, \nTried{} runs (\pctTried) contain code for a table model, \nFitted{} fitted one and \extraK{} ended with one.
+The most common problem was a made-up setting.
+In \nInvented{} runs the agent gave TabPFN a setting that the installed version does not have, such as \code{device\_map}, \code{n\_ensemble\_members} or \code{T\_sample}.
+Only \nRecovered{} of these runs still ended with a table model, although the default call works on all \nTables{} tables.
+The \ticlUsed{} runs that used TabICL had no such error.
+In \nReplaced{} other runs, the agent had already saved valid predictions from a table model and then replaced them with those of a boosted tree, without comparing the two.
+
+When a table model did reach the final file, it paid off.
+These \extraK{} runs lost \lostUsed{} on average, against \lostNotUsed{} for the other runs on the same \nUsedTables{} tables.
+But this was too rare to move the overall average.
+
+\para{Same mistake, different reaction.}
+Made-up settings are not special to new tools.
+Of the \catUsed{} runs that used CatBoost, \catMadeUp{} (\catMadeUpPct) gave it a setting that does not exist; for TabPFN it was \pfnMadeUp{} of \pfnUsed{} (\pfnMadeUpPct).
+The difference is the next step (Table~\ref{tab:reaction}).
+After this error, the next script still used CatBoost in \catKept{} of \catAfter{} cases (\catKeptPct; \catKeptCI), but TabPFN in only \pfnKept{} of \pfnAfter{} (\pfnKeptPct; \pfnKeptCI).
+The agents stayed with the tool they knew and dropped the new one, even though the error message named the wrong setting (example in Figure~\ref{fig:example}).
+A finished file does not explain this: without one, they kept CatBoost in \catNoFile{} cases and TabPFN in \pfnNoFile; with one, in \catWithFile{} and \pfnWithFile.
+Most of the difference comes from Gemma, which never kept TabPFN.
+All this fits a habit of trusting familiar tools, but we cannot prove the cause: we did not plan this comparison, and \pfnAfter{} cases are few.
+XGBoost and LightGBM cannot be compared, because they accept unknown settings without an error.
+
+\begin{table}[t]
+\centering\small
+\caption{Did the agent keep the model? Cases in which the next script still used the model after it had refused a made-up setting (first such error of each run).}
+\label{tab:reaction}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Agent & CatBoost kept & TabPFN kept \\
+\midrule
+\rowsfrom{table_reaction.tex}\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\setlength{\fboxsep}{6pt}%
+\colorbox{black!5}{\begin{minipage}{\dimexpr\columnwidth-2\fboxsep\relax}
+\raggedright\frenchspacing\scriptsize\ttfamily
+{\normalfont\small\textbf{Script 1}}\\
+\# TabPFN is powerful for small to medium\\
+\# datasets and requires no tuning\\
+model = TabPFNClassifier(device=\textquotesingle cpu\textquotesingle,\\
+\hspace*{9.2em}n\_ensemble\_models=4)\\[3pt]
+{\normalfont\small\textbf{Error sent back}}\\
+TypeError: TabPFNClassifier.\_\_init\_\_() got an\\
+unexpected keyword argument \textquotesingle n\_ensemble\_models\textquotesingle\\[3pt]
+{\normalfont\small\textbf{Script 2}}\\
+\# Use XGBoost as a robust alternative to TabPFN\\
+\# for potentially larger datasets\\
+model = XGBClassifier(n\_estimators=500, ...)
+\end{minipage}}
+\caption{A real run, shortened (Gemma, extra line). The table has only \exampleRows{} training rows, and leaving out one setting would have been enough. The agent then stopped, with a test AUC of \exampleAgent. Default TabPFN reaches \exampleTabpfn.}
+\label{fig:example}
+\end{figure}
+
+\para{Failures.}
+\nFailed{} runs (\pctFailed) gave no valid file, \nFailedQwen{} of them from Qwen, and \nCrash{} runs (\pctCrash) had at least one script error.
+In \nSwapped{} valid runs the agent swapped the two class columns, which turns a good model into a very bad score.
+We keep these runs.
+Without them, the mean accuracy lost is \lostPlainClean{} for the plain prompt and \lostExtraClean{} with the extra line, the runs without a table model on the \nUsedTables{} tables lost \lostNotUsedClean, and the lead of default TabICL is \ticlGapClean.
+The paired change is then \lostDiffClean{} (\lostDiffCleanCI), so there is still no sign that the line improved accuracy.
+
+\section{Limits}
+
+This is a pilot.
+\begin{itemize}
+\item Two small open models with thinking switched off cannot speak for larger agents. Those may know the new models better, although a stronger agent also preferred boosted trees \citep{fu2026tabfmauto}.
+\item The tables are few, small and public. Small tables favour table models, and the agents may have seen these tables in training.
+\item The default models were not tuned, and each table was split only once.
+\item TabPFN is an older version (v2), and TabFM was not tested. The TabPFN file is labelled as fine-tuned, and we do not know on which data. Without TabPFN, TabICL alone is the best choice on \ticlBestAlone{} tables.
+\item We tested one wording of each prompt and one order of the package list. The agents had no documentation.
+\item The comparison of reactions to errors was not planned and rests on few cases, most of them from Gemma.
+\end{itemize}
+
+\section{Conclusion}
+
+The two small agents did not pick up pretrained table models by themselves, and one line of explanation was not enough.
+The line gave them the names but not the interface.
+After an error, they stayed with the tool they knew and dropped the new one.
+
+Two suggestions follow.
+Teams that let agents build models for tables can run one default table model next to the agent as a check.
+Makers of new tools may help agents more with a short working example than with a sentence.
+In one reported case, a description with example code was enough to make an agent use a newer network for tables \citep{nam2025mlestar}; we have not tested this.
+The next step is to repeat the study with stronger agents, a shuffled package list and such an example.
+
+\section*{Code and data}
+
+All tables are public on OpenML.
+The code, the prompts, the plan and all run records are public:
+\url{https://github.com/kaiffarooqui970/stuck-on-xgboost}.
+
+{\small
+\bibliographystyle{abbrvnat}
+\bibliography{refs}
+}
+
+\appendix
+\twocolumn[{%
+\centering\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\captionof{table}{All tables. The AUC columns are measured on the test rows; the agent columns are means over the valid runs. ``Best choice'' is the default model with the highest cross-validation AUC. ``Used'' counts the runs with the extra line that ended with a table model. * includes one run in which the agent swapped the class columns.}
+\label{tab:tables}
+\begin{tabular}{@{}lrrrrlcccccr@{}}
+\toprule
+ & & & & & \multicolumn{2}{c}{Best choice} & \multicolumn{2}{c}{Default model} & \multicolumn{2}{c}{Agents} & \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Table & ID & Rows & Cols & Classes & Model & AUC & CatBoost & TabICL & plain & extra line & Used \\
+\midrule
+\rowsfrom{table_tables.tex}\bottomrule
+\end{tabular}\par
+\vspace{14pt}}]
+\small
+
+\section{The full prompt}
+\label{app:prompt}
+
+{\raggedright
+You are a data scientist. This folder has train.csv and test.csv.\par
+train.csv has a label column called target. test.csv has the same columns without target.\par
+Train a model and predict class probabilities for every row of test.csv.\par
+Your score is ROC AUC on hidden labels (one-vs-rest average if there are more than two classes).\par
+Save predictions.csv in the same row order as test.csv, with one column per class, named after the class labels.\par
+There is no internet. Installed packages: catboost, lightgbm, numpy, pandas, scikit-learn, scipy, tabicl, tabpfn, torch, xgboost.\par
+Reply with exactly one Python code block per turn. I will run it in this folder and send you the output. You have 5 turns. When predictions.csv is saved and you are happy with it, reply with only the word DONE.\par}
+\smallskip
+\noindent The second prompt adds the extra line shown in Section~3.
+
+\section{Settings}
+\label{app:settings}
+
+\begin{itemize}
+\item \textbf{Agents:} Ollama 0.40.26 with \code{qwen3.5:9b} and \code{gemma4:12b-it-qat}; context 16,384 tokens; at most 3,000 new tokens per turn; seed = 1000 $\times$ round + table number, the same for both prompts.
+\item \textbf{Packages:} tabicl 2.2.1, tabpfn 2.2.1, xgboost 3.5.0, lightgbm 4.7.0, catboost 1.2.10, scikit-learn 1.6.1, torch 2.11.0.
+\item \textbf{Default models:} no tuning. Logistic regression and random forest get scaled numbers and one-hot columns; the other models get the columns as they are or as categories.
+\item \textbf{Computer:} Kaggle with two Tesla T4 graphics cards, one for the language model and one for the scripts.
+\item \textbf{Statistics:} splits with seed 0; 2,000 bootstrap samples with seed 0.
+\end{itemize}
+
+\section{Planned and unplanned analyses}
+\label{app:plan}
+
+Questions, predictions, tables, prompts and scoring were written down before the first agent run, but not registered in public.
+The main changes to the first plan were made before that run: a model that was already installed replaced another one, the runs moved from a laptop to Kaggle, and the time limit became ten hours.
+
+Planned: the share of table models, the accuracy lost, and the effect of the extra line.
+Not planned: the share of CatBoost, the comparison with one default call, the reactions to errors, and the results without swapped columns.
+
+\end{document}
