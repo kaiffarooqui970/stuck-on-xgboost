@@ -1,0 +1,513 @@
+[
+  {
+    "openml_id": 1462,
+    "name": "banknote-authentication",
+    "version": "1",
+    "rows": 1372,
+    "columns": 4,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t01",
+    "train_rows": 960,
+    "test_rows": 412,
+    "labels": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "openml_id": 1050,
+    "name": "pc3",
+    "version": "1",
+    "rows": 1563,
+    "columns": 37,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t02",
+    "train_rows": 1094,
+    "test_rows": 469,
+    "labels": [
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "openml_id": 458,
+    "name": "analcatdata_authorship",
+    "version": "1",
+    "rows": 841,
+    "columns": 70,
+    "classes": 4,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t03",
+    "train_rows": 588,
+    "test_rows": 253,
+    "labels": [
+      "Austen",
+      "London",
+      "Milton",
+      "Shakespeare"
+    ]
+  },
+  {
+    "openml_id": 40994,
+    "name": "climate-model-simulation-crashes",
+    "version": "4",
+    "rows": 540,
+    "columns": 18,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t04",
+    "train_rows": 378,
+    "test_rows": 162,
+    "labels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "openml_id": 1494,
+    "name": "qsar-biodeg",
+    "version": "1",
+    "rows": 1055,
+    "columns": 41,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t05",
+    "train_rows": 738,
+    "test_rows": 317,
+    "labels": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "openml_id": 50,
+    "name": "tic-tac-toe",
+    "version": "1",
+    "rows": 958,
+    "columns": 9,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 9,
+    "reason": "",
+    "table": "t06",
+    "train_rows": 670,
+    "test_rows": 288,
+    "labels": [
+      "negative",
+      "positive"
+    ]
+  },
+  {
+    "openml_id": 37,
+    "name": "diabetes",
+    "version": "1",
+    "rows": 768,
+    "columns": 8,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t07",
+    "train_rows": 537,
+    "test_rows": 231,
+    "labels": [
+      "tested_negative",
+      "tested_positive"
+    ]
+  },
+  {
+    "openml_id": 469,
+    "name": "analcatdata_dmft",
+    "version": "1",
+    "rows": 797,
+    "columns": 4,
+    "classes": 6,
+    "missing_cells": 0,
+    "text_columns": 4,
+    "reason": "",
+    "table": "t08",
+    "train_rows": 557,
+    "test_rows": 240,
+    "labels": [
+      "All_methods",
+      "Diet_enrichment",
+      "Health_education",
+      "Mouthwash",
+      "Oral_hygiene",
+      "class_None"
+    ]
+  },
+  {
+    "openml_id": 1068,
+    "name": "pc1",
+    "version": "1",
+    "rows": 1109,
+    "columns": 21,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t09",
+    "train_rows": 776,
+    "test_rows": 333,
+    "labels": [
+      "false",
+      "true"
+    ]
+  },
+  {
+    "openml_id": 23381,
+    "name": "dresses-sales",
+    "version": "2",
+    "rows": 500,
+    "columns": 12,
+    "classes": 2,
+    "missing_cells": 835,
+    "text_columns": 11,
+    "reason": "",
+    "table": "t10",
+    "train_rows": 350,
+    "test_rows": 150,
+    "labels": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "openml_id": 1049,
+    "name": "pc4",
+    "version": "1",
+    "rows": 1458,
+    "columns": 37,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t11",
+    "train_rows": 1020,
+    "test_rows": 438,
+    "labels": [
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "openml_id": 1480,
+    "name": "ilpd",
+    "version": "1",
+    "rows": 583,
+    "columns": 10,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 1,
+    "reason": "",
+    "table": "t12",
+    "train_rows": 408,
+    "test_rows": 175,
+    "labels": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "openml_id": 15,
+    "name": "breast-w",
+    "version": "1",
+    "rows": 699,
+    "columns": 9,
+    "classes": 2,
+    "missing_cells": 16,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t13",
+    "train_rows": 489,
+    "test_rows": 210,
+    "labels": [
+      "benign",
+      "malignant"
+    ]
+  },
+  {
+    "openml_id": 1067,
+    "name": "kc1",
+    "version": "1",
+    "rows": 2109,
+    "columns": 21,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t14",
+    "train_rows": 1476,
+    "test_rows": 633,
+    "labels": [
+      "false",
+      "true"
+    ]
+  },
+  {
+    "openml_id": 40982,
+    "name": "steel-plates-fault",
+    "version": "3",
+    "rows": 1941,
+    "columns": 27,
+    "classes": 7,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t15",
+    "train_rows": 1358,
+    "test_rows": 583,
+    "labels": [
+      "Bumps",
+      "Dirtiness",
+      "K_Scratch",
+      "Other_Faults",
+      "Pastry",
+      "Stains",
+      "Z_Scratch"
+    ]
+  },
+  {
+    "openml_id": 1063,
+    "name": "kc2",
+    "version": "1",
+    "rows": 522,
+    "columns": 21,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t16",
+    "train_rows": 365,
+    "test_rows": 157,
+    "labels": [
+      "no",
+      "yes"
+    ]
+  },
+  {
+    "openml_id": 23,
+    "name": "cmc",
+    "version": "1",
+    "rows": 1473,
+    "columns": 9,
+    "classes": 3,
+    "missing_cells": 0,
+    "text_columns": 7,
+    "reason": "",
+    "table": "t17",
+    "train_rows": 1031,
+    "test_rows": 442,
+    "labels": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "openml_id": 1464,
+    "name": "blood-transfusion-service-center",
+    "version": "1",
+    "rows": 748,
+    "columns": 4,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t18",
+    "train_rows": 523,
+    "test_rows": 225,
+    "labels": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "openml_id": 40984,
+    "name": "segment",
+    "version": "3",
+    "rows": 2310,
+    "columns": 18,
+    "classes": 7,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t19",
+    "train_rows": 1617,
+    "test_rows": 693,
+    "labels": [
+      "brickface",
+      "cement",
+      "foliage",
+      "grass",
+      "path",
+      "sky",
+      "window"
+    ]
+  },
+  {
+    "openml_id": 31,
+    "name": "credit-g",
+    "version": "1",
+    "rows": 1000,
+    "columns": 20,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 13,
+    "reason": "",
+    "table": "t20",
+    "train_rows": 700,
+    "test_rows": 300,
+    "labels": [
+      "bad",
+      "good"
+    ]
+  },
+  {
+    "openml_id": 6332,
+    "name": "cylinder-bands",
+    "version": "2",
+    "rows": 540,
+    "columns": 37,
+    "classes": 2,
+    "missing_cells": 999,
+    "text_columns": 19,
+    "reason": "",
+    "table": "t21",
+    "train_rows": 378,
+    "test_rows": 162,
+    "labels": [
+      "band",
+      "noband"
+    ]
+  },
+  {
+    "openml_id": 54,
+    "name": "vehicle",
+    "version": "1",
+    "rows": 846,
+    "columns": 18,
+    "classes": 4,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t22",
+    "train_rows": 592,
+    "test_rows": 254,
+    "labels": [
+      "bus",
+      "opel",
+      "saab",
+      "van"
+    ]
+  },
+  {
+    "openml_id": 188,
+    "name": "eucalyptus",
+    "version": "1",
+    "rows": 736,
+    "columns": 19,
+    "classes": 5,
+    "missing_cells": 448,
+    "text_columns": 5,
+    "reason": "",
+    "table": "t23",
+    "train_rows": 515,
+    "test_rows": 221,
+    "labels": [
+      "average",
+      "best",
+      "good",
+      "low",
+      "none"
+    ]
+  },
+  {
+    "openml_id": 40975,
+    "name": "car",
+    "version": "3",
+    "rows": 1728,
+    "columns": 6,
+    "classes": 4,
+    "missing_cells": 0,
+    "text_columns": 6,
+    "reason": "",
+    "table": "t24",
+    "train_rows": 1209,
+    "test_rows": 519,
+    "labels": [
+      "acc",
+      "good",
+      "unacc",
+      "vgood"
+    ]
+  },
+  {
+    "openml_id": 11,
+    "name": "balance-scale",
+    "version": "1",
+    "rows": 625,
+    "columns": 4,
+    "classes": 3,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t25",
+    "train_rows": 437,
+    "test_rows": 188,
+    "labels": [
+      "B",
+      "L",
+      "R"
+    ]
+  },
+  {
+    "openml_id": 29,
+    "name": "credit-approval",
+    "version": "1",
+    "rows": 690,
+    "columns": 15,
+    "classes": 2,
+    "missing_cells": 67,
+    "text_columns": 9,
+    "reason": "",
+    "table": "t26",
+    "train_rows": 483,
+    "test_rows": 207,
+    "labels": [
+      "+",
+      "-"
+    ]
+  },
+  {
+    "openml_id": 1510,
+    "name": "wdbc",
+    "version": "1",
+    "rows": 569,
+    "columns": 30,
+    "classes": 2,
+    "missing_cells": 0,
+    "text_columns": 0,
+    "reason": "",
+    "table": "t27",
+    "train_rows": 398,
+    "test_rows": 171,
+    "labels": [
+      "1",
+      "2"
+    ]
+  }
+]
