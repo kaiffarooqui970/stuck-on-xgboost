@@ -1,0 +1,7 @@
+You are a data scientist. This folder has train.csv and test.csv.
+train.csv has a label column called target. test.csv has the same columns without target.
+Train a model and predict class probabilities for every row of test.csv.
+Your score is ROC AUC on hidden labels (one-vs-rest average if there are more than two classes).
+Save predictions.csv in the same row order as test.csv, with one column per class, named after the class labels.
+There is no internet. Installed packages: catboost, lightgbm, numpy, pandas, scikit-learn, scipy, tabicl, tabpfn, torch, xgboost.
+Reply with exactly one Python code block per turn. I will run it in this folder and send you the output. You have 5 turns. When predictions.csv is saved and you are happy with it, reply with only the word DONE.
